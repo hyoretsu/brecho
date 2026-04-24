@@ -1,0 +1,17 @@
+{
+	"compilerOptions": {
+		"jsx": "preserve",
+		"lib": ["DOM", "DOM.Iterable", "ESNext"],
+		"paths": {
+			"@app/*": ["./src/app/*"],
+			"@components": ["./src/components"],
+			"@components/*": ["./src/components/*"],
+			"~/*": ["./src/*"]
+		},
+		"plugins": [{ "name": "next" }],
+		"types": ["node"]
+	},
+	"exclude": ["node_modules"],
+	"extends": "@hyoretsu/configs/ts-frontend",
+	"include": ["src/**/*.ts", "src/**/*.tsx", "src/**/.*/**/*", ".next/types/**/*.ts", "next-env.d.ts"]
+}

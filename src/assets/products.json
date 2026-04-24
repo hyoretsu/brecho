@@ -1,0 +1,192 @@
+[
+	{
+		"description": "",
+		"id": "redmi_watch_5",
+		"images": ["1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg"],
+		"name": "Redmi Watch 5",
+		"price": 380,
+		"warning": "O som praticamente não existe mais e caso descarregue completamente é um pouco chato para ligar de novo, tem que tentar algumas vezes."
+	},
+	{
+		"description": "Teclado hall effect Aula Win68He Max, usado apenas por cerca de 4 meses.",
+		"id": "aula_win68he_max",
+		"images": ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp"],
+		"links": {
+			"olx": "https://pb.olx.com.br/paraiba/informatica/perifericos-de-computador/teclado-magnetico-aula-win68he-max-1475550029?utm_medium=shared_link&utm_source=direct"
+		},
+		"name": "Teclado magnético Aula Win68He Max",
+		"price": 350
+	},
+	{
+		"description": "Base carregadora para dois controles DualSense de PS5 via USB C.",
+		"id": "hyperx_chargeplay_duo",
+		"images": ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp", "6.webp"],
+		"links": {
+			"olx": "https://pb.olx.com.br/paraiba/games/acessorios-de-video-game/base-de-carregamento-hyperx-para-controles-ps5-dualsense-1493354128?utm_medium=shared_link&utm_source=direct"
+		},
+		"name": "HyperX ChargePlay Duo",
+		"price": 350
+	},
+	{
+		"description": "IEM de altíssima qualidade, usado por menos de 1 mês. Possui interruptores para ajuste de sonoridade de 4 níveis.",
+		"id": "kz_zs10_pro_2",
+		"images": ["1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg", "6.jpg"],
+		"name": "KZ ZS10 Pro 2",
+		"price": 210
+	},
+	{
+		"description": "Cabo USB-C para IEM com DAC, conector C-pin (2 pinos). Possui 3 modos de som: padrão, baixos acentuados e alta resolução. Usado por menos de 1 mês.",
+		"id": "kz_m2",
+		"images": ["1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg", "6.jpg"],
+		"name": "Cabo USB-C com microfone duplo KZ M2",
+		"price": 70
+	},
+	{
+		"description": "Adaptador Bluetooth para IEM, nunca usado.",
+		"id": "kz_an01",
+		"images": ["1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg", "6.jpg"],
+		"name": "Adaptador Bluetooth KZ AN01",
+		"price": 190
+	},
+	{
+		"description": "Ponteiras de IEM wide bore, usadas por menos de 1 semana. Aumenta agudos e diminui baixos, separa melhor os sons em jogos.",
+		"id": "ponteiras_he_sonic",
+		"images": ["1.jpg", "2.jpg"],
+		"name": "Kit de ponteiras HE Sonic",
+		"price": 100
+	},
+	{
+		"description": "Mousepad de vidro com textura anti-derrapante (2ª foto). Cerca de 3 meses de uso, em perfeito estado.",
+		"id": "mousepad_vidro_25_20",
+		"images": ["1.jpg", "2.jpg", "3.jpg"],
+		"name": "Mousepad de vidro 25x20cm",
+		"price": 90
+	},
+	{
+		"id": "mousepad_90_40",
+		"images": ["1.jpg"],
+		"name": "Mousepad tapete 90x40cm",
+		"price": 60
+	},
+	{
+		"description": "Mousepad de tecido com infusão de vidro.",
+		"id": "strikepad_90_40",
+		"images": ["1.jpg", "2.jpg"],
+		"name": "Mousepad tapete Strikepad 90x40cm",
+		"price": 110,
+		"warning": ""
+	},
+	{
+		"id": "mousepad_70_30",
+		"images": ["1.jpg"],
+		"name": "Mousepad tapete 70x30cm",
+		"price": 60
+	},
+	{
+		"description": "Teclas com as laterais transparentes, no padrão ABNT2 para teclados 100%. Vem com trocador de teclas. Som bastante abafado, silencioso.",
+		"id": "hyperx_pudding_keycaps",
+		"images": ["1.webp", "2.webp"],
+		"links": {
+			"olx": "https://pb.olx.com.br/paraiba/informatica/perifericos-de-computador/teclas-hyperx-pudding-keycap-abnt2-1419686872?utm_medium=shared_link&utm_source=direct"
+		},
+		"name": "HyperX Pudding Keycaps (ABNT2)",
+		"price": 250
+	},
+	{
+		"description": "Switches hall effect, lubrificados.",
+		"id": "geonworks_raptor_he",
+		"images": ["1.webp"],
+		"links": {
+			"olx": "https://pb.olx.com.br/paraiba/informatica/pecas-de-hardware/switch-magnetico-geonworks-raptor-mx-he-120x-1346986033?utm_medium=shared_link&utm_source=direct"
+		},
+		"name": "Switch magnético Geonworks Raptor MX/HE (120x)",
+		"negotiable": true,
+		"price": 400
+	},
+	{
+		"description": "",
+		"id": "",
+		"images": ["1.jpg", "2.jpg"],
+		"links": {},
+		"name": "",
+		"price": 0,
+		"warning": ""
+	},
+	{
+		"description": "",
+		"id": "",
+		"images": ["1.jpg"],
+		"links": {},
+		"name": "",
+		"price": 0,
+		"warning": ""
+	},
+	{
+		"description": "",
+		"id": "",
+		"images": ["1.jpg"],
+		"links": {},
+		"name": "",
+		"price": 0,
+		"warning": ""
+	},
+	{
+		"description": "",
+		"id": "",
+		"images": ["1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg", "6.jpg"],
+		"links": {},
+		"name": "",
+		"price": 0,
+		"warning": ""
+	},
+	{
+		"description": "Carrega mouses sem fio (Qi) no lugar marcado com um raio.",
+		"id": "rapoo_v10rgb",
+		"images": ["1.webp", "2.webp", "3.webp", "4.webp"],
+		"links": {
+			"olx": "https://pb.olx.com.br/paraiba/informatica/perifericos-de-computador/mousepad-rapoo-v10rgb-carregamento-sem-fio-1337648899?utm_medium=shared_link&utm_source=direct"
+		},
+		"name": "Mousepad Rapoo V10RGB",
+		"price": 100
+	},
+	{
+		"description": "Módulo de carregamento sem fio (Qi) para mouses normais da Rapoo.",
+		"id": "rapoo_v3",
+		"images": ["1.webp", "2.webp", "3.webp"],
+		"links": {
+			"olx": "https://pb.olx.com.br/paraiba/informatica/perifericos-de-computador/modulo-de-carregamento-sem-fio-rapoo-p3-1341362746?utm_medium=shared_link&utm_source=direct"
+		},
+		"name": "Módulo Rapoo V3",
+		"price": 55
+	},
+	{
+		"description": "Nunca usei, após descobrir que não servia ficou parado por aqui.",
+		"id": "modem_xpon",
+		"images": ["1.webp", "2.webp", "3.webp"],
+		"links": {
+			"olx": "https://pb.olx.com.br/paraiba/informatica/conectividade-e-dispositivos-de-rede/modem-de-fibra-otica-hg8310m-xpon-epon-1367406336?utm_medium=shared_link&utm_source=direct"
+		},
+		"name": "Modem de fibra ótica HG8310M XPON EPON",
+		"price": 70,
+		"warning": "Essa entrada de fibra ótica é azul. Caso o seu cabo seja verde, ele não vai funcionar."
+	},
+	{
+		"description": "Usei apenas para desbloquear meu 3DS muitos anos atrás.",
+		"id": "freakyforms_deluxe",
+		"images": ["1.webp", "2.webp"],
+		"links": {
+			"olx": "https://pb.olx.com.br/paraiba/games/jogos-de-video-game/jogo-3ds-freakyforms-deluxe-1481527882?utm_medium=shared_link&utm_source=direct"
+		},
+		"name": "Jogo 3DS FreakyForms Deluxe",
+		"price": 70
+	},
+	{
+		"description": "",
+		"id": "",
+		"images": ["1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg", "6.jpg"],
+		"links": {},
+		"name": "",
+		"price": 0,
+		"warning": ""
+	}
+]

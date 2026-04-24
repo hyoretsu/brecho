@@ -1,0 +1,45 @@
+!.gitkeep
+tmp/
+.cache
+*.log
+.expo
+!opengraph.*
+certificates
+.turbo
+
+# Artifacts
+build/
+generated/
+dist/
+out/
+
+# Dependencies
+node_modules/
+.pnp/
+.pnpm-store
+.pnp.js
+
+# Env files
+.env
+.env*.local
+
+# IDEs
+.idea
+.vscode
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/settings.json
+!.vscode/tasks.json
+
+# Vendor
+.next
+.shopify
+.vercel
+
+# Test files
+coverage/
+
+# TypeScript
+*.tsbuildinfo
+.env.iranti
+.env.iranti.local
