@@ -23,4 +23,4 @@ COPY --from=build /app/next.config.ts ./next.config.ts
 COPY --from=build /app/vite.config.ts ./vite.config.ts
 
 EXPOSE 3000
-CMD ["./node_modules/.bin/vinext", "start", "-H", "0.0.0.0", "-p", "3000"]
+CMD ["./node_modules/.bin/vinext", "start", "-H", "0.0.0.0", "-p", "$PORT"]
