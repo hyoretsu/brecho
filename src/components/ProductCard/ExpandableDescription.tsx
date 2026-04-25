@@ -12,7 +12,9 @@ export function ExpandableDescription({ description }: ExpandableDescriptionProp
 
 	return (
 		<div className="flex-1">
-			<p className={`whitespace-pre-line text-sm text-stone-500 leading-relaxed ${!expanded ? "line-clamp-3" : ""}`}>
+			<p
+				className={`whitespace-pre-line text-sm text-stone-500 leading-relaxed ${!expanded ? "line-clamp-3" : ""}`}
+			>
 				{description}
 			</p>
 			{longDesc && (
