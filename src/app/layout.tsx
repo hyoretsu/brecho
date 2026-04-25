@@ -7,8 +7,24 @@ import { siteName } from "./constants";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
+const description = "Eletrônicos, periféricos, acessórios e produtos seminovos à venda!";
+
 export const metadata: Metadata = {
+	description,
+	metadataBase: process.env.NEXT_PUBLIC_SITE_URL!,
+	openGraph: {
+		description,
+		locale: "pt_BR",
+		siteName,
+		title: siteName,
+		type: "website",
+	},
 	title: siteName,
+	twitter: {
+		card: "summary_large_image",
+		description,
+		title: siteName,
+	},
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
