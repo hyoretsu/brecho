@@ -1,4 +1,4 @@
-export interface ProductCardWarningProps {
+interface ProductCardWarningProps {
 	warning: string;
 }
 

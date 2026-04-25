@@ -13,9 +13,9 @@ export default function OgImage() {
 				background: "linear-gradient(135deg, #1c1917 0%, #292524 100%)",
 				display: "flex",
 				flexDirection: "column",
+				gap: 20,
 				height: "100%",
 				justifyContent: "center",
-				gap: 20,
 				width: "100%",
 			}}
 		>

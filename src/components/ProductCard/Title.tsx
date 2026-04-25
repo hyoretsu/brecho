@@ -1,4 +1,4 @@
-export interface ProductCardTitleProps {
+interface ProductCardTitleProps {
 	title: string;
 }
 

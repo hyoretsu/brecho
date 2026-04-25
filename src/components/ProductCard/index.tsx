@@ -1,4 +1,5 @@
-import type { Product } from "~/types";
+import { range } from "es-toolkit";
+import type { Product } from "~/lib/prisma";
 import { Carousel } from "../Carousel";
 import { ExpandableDescription } from "./ExpandableDescription";
 import { MarketplaceLinks } from "./MarketplaceLinks";
@@ -11,13 +12,13 @@ interface ProductCardProps {
 }
 
 export function ProductCard({
-	product: { description = "", id, images, name, negotiable = false, price, urls = {}, warning },
+	product: { description = "", id, images, name, negotiable = false, owner, price, urls, warning },
 }: ProductCardProps) {
-	const imageUrl = (file: string) => `${process.env.NEXT_PUBLIC_CDN_URL}/${id}/${file}`;
+	const imageUrl = (imageN: number) => `${process.env.NEXT_PUBLIC_CDN_URL}/${id}/${imageN + 1}.avif`;
 
 	return (
 		<article className="flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition-all duration-200 hover:shadow-md">
-			<Carousel images={images.map(imageUrl)} name={name} />
+			<Carousel images={range(images).map(imageUrl)} name={name} />
 
 			<div className="flex flex-1 flex-col gap-3 p-4">
 				<div className="flex items-start justify-between gap-2">
@@ -30,7 +31,7 @@ export function ProductCard({
 
 				{warning && <ProductCardWarning warning={warning} />}
 
-				<MarketplaceLinks price={price} productId={id} productName={name} urls={urls} />
+				<MarketplaceLinks product={{ id, name, owner, price, urls }} />
 			</div>
 		</article>
 	);

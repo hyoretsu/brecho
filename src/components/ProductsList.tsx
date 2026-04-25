@@ -1,7 +1,7 @@
-import type { Product } from "~/types";
+import type { Product } from "~/lib/prisma";
 import { ProductCard } from "./ProductCard";
 
-export interface ProductsListProps {
+interface ProductsListProps {
 	products: Product[];
 }
 

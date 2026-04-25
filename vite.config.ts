@@ -12,4 +12,7 @@ export default defineConfig({
 			.filter(Boolean)
 			.map(each => each.replace(/(^https?:\/\/|\/$)/, "")),
 	},
+	ssr: {
+		external: ["pg"],
+	},
 });

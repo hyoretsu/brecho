@@ -1,11 +1,17 @@
 import { ProductsList } from "@components/ProductsList";
-import { getProducts } from "~/lib/products";
+import prisma from "~/lib/prisma";
 import { Header } from "./components/Header";
 
 export const dynamic = "force-dynamic";
 
 export default async function Page() {
-	const products = await getProducts();
+	const products = await prisma.product.findMany({
+		include: {
+			owner: true,
+			urls: true,
+		},
+	});
+	console.log(products);
 
 	return (
 		<>

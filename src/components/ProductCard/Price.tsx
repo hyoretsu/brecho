@@ -1,4 +1,4 @@
-export interface ProductCardPriceProps {
+interface ProductCardPriceProps {
 	negotiable: boolean;
 	price: number;
 }

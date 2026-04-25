@@ -1,26 +1,23 @@
-import type { Marketplace, Product } from "~/types";
+import type { Product } from "~/lib/prisma";
 import { MarketplaceLink } from "./Link";
 
-export interface MarketplaceLinksProps extends Pick<Product, "price" | "urls"> {
-	productId: string;
-	productName: string;
+interface MarketplaceLinksProps {
+	product: Pick<Product, "id" | "name" | "owner" | "price" | "urls">;
 }
 
-export function MarketplaceLinks({ price, productId, productName, urls }: MarketplaceLinksProps) {
-	const whatsappMessage = `Olá! Tenho interesse no produto "${productName}" por R$ ${price}. Ainda está disponível?`;
-
+export function MarketplaceLinks({ product: { id, name, owner, price, urls } }: MarketplaceLinksProps) {
 	return (
 		<div className="mt-auto flex flex-wrap gap-2">
-			<MarketplaceLink
-				marketplace="whatsapp"
-				url={`https://wa.me/5583999027523?text=${encodeURIComponent(whatsappMessage)}`}
-			/>
+			{urls
+				.filter(({ marketplace, url }) => url !== null || marketplace === "whatsapp")
+				.map(({ marketplace, url }) => {
+					if (url === null && marketplace === "whatsapp" && owner.phoneNumber) {
+						const whatsappMessage = `Olá! Tenho interesse no produto "${name}" por R$ ${price}. Ainda está disponível?`;
 
-			{urls &&
-				Object.entries(urls).map(([marketplace, url]) => {
-					const key = `${productId}-${marketplace}`;
+						url = `https://wa.me/${owner.phoneNumber}?text=${encodeURIComponent(whatsappMessage)}`;
+					}
 
-					return <MarketplaceLink id={key} key={key} marketplace={marketplace as Marketplace} url={url} />;
+					return <MarketplaceLink key={`${id}-${marketplace}`} marketplace={marketplace} url={url!} />;
 				})}
 		</div>
 	);
