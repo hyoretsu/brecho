@@ -44,3 +44,5 @@ coverage/
 *.tsbuildinfo
 .env.iranti
 .env.iranti.local
+
+/src/generated/prisma

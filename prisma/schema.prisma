@@ -1,0 +1,19 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Product {
+  id          String   @id
+  name        String
+  description String?
+  hidden      Boolean  @default(false)
+  images      String[] @default([])
+  negotiable  Boolean  @default(false)
+  price       Int
+  urls        Json?
+  warning     String?
+}

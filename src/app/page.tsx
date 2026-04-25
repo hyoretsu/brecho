@@ -1,12 +1,11 @@
 import { ProductsList } from "@components/ProductsList";
-import ky from "ky";
-import type { Product } from "~/types";
+import { getProducts } from "~/lib/products";
 import { Header } from "./components/Header";
 
 export const dynamic = "force-dynamic";
 
 export default async function Page() {
-	const products = await ky.get(`${process.env.NEXT_PUBLIC_CDN_URL}/products.json`).json<Product[]>();
+	const products = await getProducts();
 
 	return (
 		<>
