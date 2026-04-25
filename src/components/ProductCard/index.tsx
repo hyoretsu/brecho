@@ -1,8 +1,7 @@
-"use client";
-
 import Image from "next/image";
-import { useState } from "react";
-import { Carousel } from "./Carousel";
+import type { Product } from "~/types";
+import { Carousel } from "../Carousel";
+import { ExpandableDescription } from "./ExpandableDescription";
 
 const marketplaceNames = new Map([
 	["ml", "Mercado Livre"],
@@ -10,32 +9,16 @@ const marketplaceNames = new Map([
 ]);
 
 interface ProductCardProps {
-	product: {
-		description?: string;
-		id: string;
-		images: string[];
-		links?: {
-			mercadolivre?: string;
-			olx?: string;
-		};
-		name: string;
-		negotiable?: boolean;
-		price: number;
-		warning?: string;
-	};
+	product: Product;
 }
 
 export function ProductCard({
 	product: { description = "", id, images, links = {}, name, negotiable = false, price, warning },
 }: ProductCardProps) {
-	const [expanded, setExpanded] = useState(false);
-
 	const marketplaceLinks = Object.entries(links);
 
-	const longDesc = description && description.length > 120;
-
-	const marketplaceIconUrl = (marketplace: string) => `/icons/${marketplace}.png`;
-	const imageUrl = (file: string) => `/images/${id}/${file}`;
+	const marketplaceIconUrl = (marketplace: string) => `/icons/${marketplace}.avif`;
+	const imageUrl = (file: string) => `${process.env.NEXT_PUBLIC_CDN_URL}/${id}/${file}`;
 
 	return (
 		<article className="flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition-all duration-200 hover:shadow-md">
@@ -54,20 +37,7 @@ export function ProductCard({
 					</div>
 				</div>
 
-				<div className="flex-1">
-					<p className={`text-sm text-stone-500 leading-relaxed ${!expanded ? "line-clamp-3" : ""}`}>
-						{description}
-					</p>
-					{longDesc && (
-						<button
-							className="mt-1 text-stone-400 text-xs transition-colors hover:text-stone-600"
-							onClick={() => setExpanded(e => !e)}
-							type="button"
-						>
-							{expanded ? "Ver menos ↑" : "Ver mais ↓"}
-						</button>
-					)}
-				</div>
+				{description && <ExpandableDescription description={description} />}
 
 				{warning && (
 					<div className="flex gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-amber-800 text-xs leading-relaxed">
@@ -77,7 +47,7 @@ export function ProductCard({
 				)}
 
 				{marketplaceLinks.length > 0 && (
-					<div className="flex flex-wrap gap-2">
+					<div className="mt-auto flex flex-wrap gap-2">
 						{marketplaceLinks.map(([marketplace, url]) => {
 							const iconUrl = marketplaceIconUrl(marketplace);
 							const marketplaceName = marketplaceNames.get(marketplace)!;

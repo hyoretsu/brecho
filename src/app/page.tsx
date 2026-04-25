@@ -1,9 +1,12 @@
-"use client";
-
 import { ProductCard } from "@components/ProductCard";
-import products from "../assets/products.json";
+import ky from "ky";
+import type { Product } from "~/types";
 
-export default function Page() {
+export const dynamic = "force-dynamic";
+
+export default async function Page() {
+	const products = await ky.get(`${process.env.NEXT_PUBLIC_CDN_URL}/products.json`).json<Product[]>();
+
 	return (
 		<>
 			<header className="sticky top-0 z-20 border-stone-200 border-b bg-white shadow-sm">
@@ -29,9 +32,11 @@ export default function Page() {
 					</div>
 				) : (
 					<div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-						{products.map((p, i) => (
-							<ProductCard key={i} product={p} />
-						))}
+						{products
+							.filter(product => !product.hidden)
+							.map((product, i) => (
+								<ProductCard key={i} product={product} />
+							))}
 					</div>
 				)}
 			</main>
