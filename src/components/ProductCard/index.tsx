@@ -1,7 +1,7 @@
 import type { Product } from "~/types";
 import { Carousel } from "../Carousel";
 import { ExpandableDescription } from "./ExpandableDescription";
-import { ProductCardMarketplaceLinks } from "./MarketplaceLinks";
+import { MarketplaceLinks } from "./MarketplaceLinks";
 import { ProductCardPrice } from "./Price";
 import { ProductCardTitle } from "./Title";
 import { ProductCardWarning } from "./Warning";
@@ -13,8 +13,6 @@ interface ProductCardProps {
 export function ProductCard({
 	product: { description = "", id, images, name, negotiable = false, price, urls = {}, warning },
 }: ProductCardProps) {
-	const linkEntries = Object.entries(urls);
-
 	const imageUrl = (file: string) => `${process.env.NEXT_PUBLIC_CDN_URL}/${id}/${file}`;
 
 	return (
@@ -32,7 +30,7 @@ export function ProductCard({
 
 				{warning && <ProductCardWarning warning={warning} />}
 
-				{linkEntries.length > 0 && <ProductCardMarketplaceLinks productId={id} urls={linkEntries} />}
+				<MarketplaceLinks price={price} productId={id} productName={name} urls={urls} />
 			</div>
 		</article>
 	);

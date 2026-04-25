@@ -1,3 +1,5 @@
+export type Marketplace = "ml" | "olx" | "whatsapp";
+
 export interface Product {
 	description?: string;
 	hidden?: boolean;
@@ -7,8 +9,9 @@ export interface Product {
 	negotiable?: boolean;
 	price: number;
 	urls?: {
-		mercadolivre?: string;
+		ml?: string;
 		olx?: string;
+		whatsapp?: string;
 	};
 	warning?: string;
 }
