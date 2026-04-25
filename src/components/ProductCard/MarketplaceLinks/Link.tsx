@@ -9,19 +9,19 @@ const marketplaceNames = new Map<Marketplace, string>([
 ]);
 
 export interface MarketplaceLinkProps {
-	key?: string;
+	id?: string;
 	marketplace: Marketplace;
 	url: string;
 }
 
-export function MarketplaceLink({ key, marketplace, url }: MarketplaceLinkProps) {
+export function MarketplaceLink({ id, marketplace, url }: MarketplaceLinkProps) {
 	const name = marketplaceNames.get(marketplace)!;
 
 	return (
 		<a
 			className={"flex gap-1 transition-all hover:brightness-90"}
 			href={url}
-			key={key}
+			key={id}
 			rel="noreferrer"
 			target="_blank"
 			title={name}

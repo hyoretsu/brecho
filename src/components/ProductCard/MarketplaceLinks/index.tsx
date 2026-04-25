@@ -17,13 +17,11 @@ export function MarketplaceLinks({ price, productId, productName, urls }: Market
 			/>
 
 			{urls &&
-				Object.entries(urls).map(([marketplace, url]) => (
-					<MarketplaceLink
-						key={`${productId}-${marketplace}`}
-						marketplace={marketplace as Marketplace}
-						url={url}
-					/>
-				))}
+				Object.entries(urls).map(([marketplace, url]) => {
+					const key = `${productId}-${marketplace}`;
+
+					return <MarketplaceLink id={key} key={key} marketplace={marketplace as Marketplace} url={url} />;
+				})}
 		</div>
 	);
 }
