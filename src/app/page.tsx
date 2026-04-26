@@ -11,7 +11,7 @@ export default async function Page() {
 			urls: true,
 		},
 		orderBy: {
-			order: "asc"
+			order: "asc",
 		},
 	});
 

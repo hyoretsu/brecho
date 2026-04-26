@@ -1,7 +1,5 @@
 import "server-only";
 
-const CLOUDFLARE_API_BASE_URL = "https://api.cloudflare.com/client/v4";
-
 export async function purgeProductCdnCache(productId: string) {
 	const zoneId = process.env.CLOUDFLARE_ZONE_ID;
 	const apiToken = process.env.CLOUDFLARE_API_TOKEN;
@@ -13,13 +11,13 @@ export async function purgeProductCdnCache(productId: string) {
 
 	const normalizedCdnBaseUrl = cdnBaseUrl.replace(/\/$/, "");
 	const productPrefix = `${normalizedCdnBaseUrl}/${productId}/`;
-	const response = await fetch(`${CLOUDFLARE_API_BASE_URL}/zones/${zoneId}/purge_cache`, {
+	const response = await fetch(`https://api.cloudflare.com/client/v4/zones/${zoneId}/purge_cache`, {
 		body: JSON.stringify({
 			prefixes: [productPrefix],
 		}),
 		headers: {
-			"Content-Type": "application/json",
 			Authorization: `Bearer ${apiToken}`,
+			"Content-Type": "application/json",
 		},
 		method: "POST",
 	});

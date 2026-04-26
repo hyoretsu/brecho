@@ -72,7 +72,10 @@ export function Carousel({ images, name }: CarouselProps) {
 								<button
 									className={`h-2 w-2 cursor-pointer rounded-full transition-all ${i === current ? "scale-110 bg-white" : "bg-white/45"}`}
 									key={src}
-									onClick={() => { setCurrent(i); load(i); }}
+									onClick={() => {
+										setCurrent(i);
+										load(i);
+									}}
 									type="button"
 								/>
 							))}
