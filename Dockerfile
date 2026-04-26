@@ -3,7 +3,7 @@ WORKDIR /app
 RUN apk add --no-cache g++ libpq-dev make python3
 COPY bun.lock package.json turbo.jsonc ./
 COPY frontend/package.json ./frontend/package.json
-COPY packages/sql/package.json ./packages/sql/package.json
+COPY packages/sql ./packages/sql
 RUN bun install --frozen-lockfile
 
 COPY . .
