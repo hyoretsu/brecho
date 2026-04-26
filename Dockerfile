@@ -27,4 +27,4 @@ COPY --from=build /app/dist ./dist
 COPY --from=build /app/package.json ./package.json
 
 EXPOSE 3000
-CMD ["./node_modules/.bin/vinext", "start", "-H", "0.0.0.0", "-p", "3000"]
+CMD ["bun", "start"]
