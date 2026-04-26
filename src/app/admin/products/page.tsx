@@ -32,20 +32,7 @@ export default async function AdminProductsPage({ searchParams }: AdminPageProps
 			productsCount={products.length}
 			secretKey={secretKey}
 		>
-			<ProductsSection
-				key={products
-					.map(product => {
-						const urlsKey = product.urls
-							.map(url => `${url.marketplace}:${url.url ?? ""}`)
-							.sort()
-							.join("|");
-
-						return `${product.id}:${product.order}:${urlsKey}`;
-					})
-					.join(",")}
-				people={people}
-				products={products}
-			/>
+			<ProductsSection people={people} products={products} />
 		</AdminShell>
 	);
 }

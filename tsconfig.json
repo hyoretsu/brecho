@@ -9,7 +9,7 @@
 			"~/*": ["./src/*"]
 		},
 		"plugins": [{ "name": "next" }],
-		"types": ["node"]
+		"types": ["bun", "node"]
 	},
 	"exclude": ["node_modules"],
 	"extends": "@hyoretsu/configs/ts-frontend",

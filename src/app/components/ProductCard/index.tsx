@@ -1,5 +1,6 @@
 import { range } from "es-toolkit";
 import type { Product } from "~/lib/prisma";
+import { productImageUrl } from "~/lib/productImages";
 import { Carousel } from "../Carousel";
 import { ExpandableDescription } from "./ExpandableDescription";
 import { MarketplaceLinks } from "./MarketplaceLinks";
@@ -14,7 +15,12 @@ interface ProductCardProps {
 export function ProductCard({
 	product: { description = "", id, images, name, negotiable = false, owner, price, urls, warning },
 }: ProductCardProps) {
-	const imageUrl = (imageN: number) => `${process.env.NEXT_PUBLIC_CDN_URL}/${id}/${imageN + 1}.avif`;
+	const imageUrl = (imageN: number) =>
+		productImageUrl({
+			baseUrl: process.env.NEXT_PUBLIC_CDN_URL,
+			imageNumber: imageN + 1,
+			productId: id,
+		});
 
 	return (
 		<article className="flex flex-col overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition-all duration-200 hover:shadow-md">

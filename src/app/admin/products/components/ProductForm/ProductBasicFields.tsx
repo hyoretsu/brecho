@@ -1,4 +1,5 @@
 import { ProductFormField } from "./ProductFormField";
+import { ProductImageField } from "./ProductImageField";
 import { ProductStatusFields } from "./ProductStatusFields";
 import type { ProductFormProps } from "./types";
 
@@ -49,18 +50,7 @@ export function ProductBasicFields({
 				/>
 			</ProductFormField>
 
-			<ProductFormField id="images" label="Nº de imagens *">
-				<input
-					className="w-full rounded-lg border border-stone-200 px-3 py-2 text-sm focus:border-stone-400 focus:outline-none"
-					defaultValue={defaultValues?.images}
-					id="images"
-					min="0"
-					name="images"
-					placeholder="0"
-					required
-					type="number"
-				/>
-			</ProductFormField>
+			<ProductImageField defaultValues={defaultValues} />
 
 			<ProductFormField className="col-span-2" id="description" label="Descrição">
 				<textarea
