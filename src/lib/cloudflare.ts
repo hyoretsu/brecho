@@ -1,29 +1,23 @@
 import "server-only";
 
-export async function purgeProductCdnCache(productId: string) {
-	const zoneId = process.env.CLOUDFLARE_ZONE_ID;
-	const apiToken = process.env.CLOUDFLARE_API_TOKEN;
-	const cdnBaseUrl = process.env.NEXT_PUBLIC_CDN_URL;
-
-	if (!zoneId || !apiToken || !cdnBaseUrl) {
-		return;
-	}
-
-	const normalizedCdnBaseUrl = cdnBaseUrl.replace(/\/$/, "");
-	const productPrefix = `${normalizedCdnBaseUrl}/${productId}/`;
-	const response = await fetch(`https://api.cloudflare.com/client/v4/zones/${zoneId}/purge_cache`, {
-		body: JSON.stringify({
-			prefixes: [productPrefix],
-		}),
-		headers: {
-			Authorization: `Bearer ${apiToken}`,
-			"Content-Type": "application/json",
+export const purgeProductCdnCache = async (productId: string) => {
+	const productPrefix = `${process.env.NEXT_PUBLIC_CDN_URL}/${productId}/`;
+	const response = await fetch(
+		`https://api.cloudflare.com/client/v4/zones/${process.env.CLOUDFLARE_ZONE_ID}/purge_cache`,
+		{
+			body: JSON.stringify({
+				prefixes: [productPrefix],
+			}),
+			headers: {
+				Authorization: `Bearer ${process.env.CLOUDFLARE_API_TOKEN}`,
+				"Content-Type": "application/json",
+			},
+			method: "POST",
 		},
-		method: "POST",
-	});
+	);
 
 	if (!response.ok) {
 		const body = await response.text();
 		throw new Error(`Cloudflare cache purge failed with status ${response.status}: ${body}`);
 	}
-}
+};
