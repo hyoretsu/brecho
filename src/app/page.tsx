@@ -10,6 +10,9 @@ export default async function Page() {
 			owner: true,
 			urls: true,
 		},
+		orderBy: {
+			order: "asc"
+		},
 	});
 
 	return (
