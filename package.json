@@ -30,14 +30,15 @@
 		"react-dom": "^19.2.5",
 		"shadcn": "^4.5.0",
 		"tailwind-merge": "^3.5.0",
-		"vinext": "^0.0.44"
+		"vinext": "^0.0.44",
+		"zod": "^4.3.6"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "^2.4.13",
 		"@commitlint/cli": "^20.5.2",
 		"@commitlint/config-conventional": "^20.5.0",
 		"@eslint/js": "^10.0.1",
-		"@hyoretsu/configs": "^1.2.29",
+		"@hyoretsu/configs": "^1.2.30",
 		"@tailwindcss/postcss": "^4.2.4",
 		"@types/bun": "^1.3.13",
 		"@types/node": "^25.6.0",

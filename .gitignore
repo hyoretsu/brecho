@@ -5,6 +5,7 @@ tmp/
 .expo
 !opengraph.*
 certificates
+.codex
 .turbo
 
 # Artifacts

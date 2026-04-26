@@ -1,12 +1,6 @@
 import Image from "next/image";
 import type { Marketplace } from "~/lib/prisma";
-
-const marketplaceIconUrl = (marketplace: Marketplace) => `/icons/${marketplace}.avif`;
-const marketplaceNames = new Map<Marketplace, string>([
-	["ml", "Mercado Livre"],
-	["olx", "OLX"],
-	["whatsapp", "WhatsApp"],
-]);
+import { marketplaceIconUrl, marketplaceLabels } from "~/utils";
 
 interface MarketplaceLinkProps {
 	marketplace: Marketplace;
@@ -14,7 +8,7 @@ interface MarketplaceLinkProps {
 }
 
 export function MarketplaceLink({ marketplace, url }: MarketplaceLinkProps) {
-	const name = marketplaceNames.get(marketplace)!;
+	const name = marketplaceLabels.get(marketplace)!;
 
 	return (
 		<a

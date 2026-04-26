@@ -1,4 +1,5 @@
 import type { Product } from "~/lib/prisma";
+import { createWhatsappUrl } from "~/utils";
 import { MarketplaceLink } from "./Link";
 
 interface MarketplaceLinksProps {
@@ -13,8 +14,7 @@ export function MarketplaceLinks({ product: { id, name, owner, price, urls } }: 
 				.map(({ marketplace, url }) => {
 					if (url === null && marketplace === "whatsapp" && owner.phoneNumber) {
 						const whatsappMessage = `Olá! Tenho interesse no produto "${name}" por R$ ${price}. Ainda está disponível?`;
-
-						url = `https://wa.me/${owner.phoneNumber}?text=${encodeURIComponent(whatsappMessage)}`;
+						url = createWhatsappUrl(owner.phoneNumber, whatsappMessage);
 					}
 
 					return <MarketplaceLink key={`${id}-${marketplace}`} marketplace={marketplace} url={url!} />;

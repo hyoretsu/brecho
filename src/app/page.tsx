@@ -1,4 +1,4 @@
-import { ProductsList } from "@components/ProductsList";
+import { ProductsList } from "@app/components/ProductsList";
 import prisma from "~/lib/prisma";
 import { Header } from "./components/Header";
 
