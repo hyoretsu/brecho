@@ -4,6 +4,7 @@ import { randomUUID } from "node:crypto";
 import { range } from "es-toolkit";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
+import { purgeProductCdnCache } from "~/lib/cloudflare";
 import { encodeAvif } from "~/lib/images";
 import prisma from "~/lib/prisma";
 import {
@@ -360,6 +361,11 @@ export async function updateProduct(id: string, formData: FormData): Promise<Act
 		]);
 		revalidateAdmin();
 		revalidatePath("/");
+		try {
+			await purgeProductCdnCache(id);
+		} catch (error) {
+			console.warn(`[admin action] Failed to purge Cloudflare cache for product ${id}`, error);
+		}
 	} catch (e) {
 		return actionError(e);
 	}
