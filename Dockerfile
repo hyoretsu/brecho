@@ -1,18 +1,15 @@
-FROM oven/bun:1-alpine AS deps
+FROM oven/bun:1-alpine AS base
 WORKDIR /app
-RUN apk add --no-cache python3 make g++
+RUN apk add --no-cache g++ libpq-dev make python3
 COPY package.json bun.lock ./
-RUN bun install --frozen-lockfile
 
-FROM deps AS build
+FROM base AS build
 WORKDIR /app
+RUN bun install --frozen-lockfile
 COPY . .
 RUN bun run build
 
-FROM oven/bun:1-alpine AS prod-deps
-WORKDIR /app
-RUN apk add --no-cache python3 make g++
-COPY package.json bun.lock ./
+FROM base AS prod-deps
 RUN bun install --frozen-lockfile --production
 
 FROM oven/bun:1-alpine AS runner
