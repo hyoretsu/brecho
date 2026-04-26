@@ -40,7 +40,6 @@ export function ProductImageField({ defaultValues }: Pick<ProductFormProps, "def
 						imageNumber,
 						kind: "current",
 						src: productImageUrl({
-							baseUrl: process.env.NEXT_PUBLIC_S3_URL,
 							imageNumber,
 							productId: defaultValues.id,
 						}),
