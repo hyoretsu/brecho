@@ -17,7 +17,6 @@ export function ProductCard({
 }: ProductCardProps) {
 	const imageUrl = (imageN: number) =>
 		productImageUrl({
-			baseUrl: process.env.NEXT_PUBLIC_CDN_URL,
 			imageNumber: imageN + 1,
 			productId: id,
 		});
