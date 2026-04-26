@@ -31,7 +31,7 @@ export function ProductBasicFields({
 					<option value="">Selecione...</option>
 					{people.map(person => (
 						<option key={person.id} value={person.id}>
-							{person.name}
+							{person.fullName}
 						</option>
 					))}
 				</select>

@@ -8,7 +8,7 @@ interface ProductMetaProps {
 export function ProductMeta({ product: { images, owner, price, urls } }: ProductMetaProps) {
 	return (
 		<div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-stone-400 text-xs">
-			<span>{owner.name}</span>
+			<span>{owner.fullName}</span>
 			<span>·</span>
 			<span className="inline-block font-medium text-green-600 tabular-nums">R$ {price}</span>
 			<span>·</span>

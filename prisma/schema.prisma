@@ -11,6 +11,7 @@ datasource db {
 model Person {
   id          String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   name        String
+  fullName    String
   phoneNumber String?   @db.Char(13)
   products    Product[]
 }

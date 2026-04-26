@@ -11,7 +11,7 @@ export default async function AdminPeoplePage({ searchParams }: AdminPageProps) 
 	const [people, products] = await Promise.all([
 		prisma.person.findMany({
 			orderBy: {
-				name: "asc",
+				fullName: "asc",
 			},
 		}),
 		prisma.product.findMany({

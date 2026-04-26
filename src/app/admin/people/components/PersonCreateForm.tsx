@@ -31,7 +31,7 @@ export function PersonCreateForm({ onCreated }: PersonCreateFormProps) {
 	return (
 		<form action={handleCreate} className="rounded-xl border border-stone-200 bg-white p-5" ref={formRef}>
 			<h3 className="mb-4 font-medium text-stone-700">Nova Pessoa</h3>
-			<div className="grid grid-cols-2 gap-4">
+			<div className="grid grid-cols-3 gap-4">
 				<div>
 					<label className="mb-1 block text-sm text-stone-600" htmlFor="name">
 						Nome *
@@ -40,6 +40,17 @@ export function PersonCreateForm({ onCreated }: PersonCreateFormProps) {
 						className="w-full rounded-lg border border-stone-200 px-3 py-2 text-sm focus:border-stone-400 focus:outline-none"
 						id="name"
 						name="name"
+						required
+					/>
+				</div>
+				<div>
+					<label className="mb-1 block text-sm text-stone-600" htmlFor="lastName">
+						Sobrenome *
+					</label>
+					<input
+						className="w-full rounded-lg border border-stone-200 px-3 py-2 text-sm focus:border-stone-400 focus:outline-none"
+						id="lastName"
+						name="lastName"
 						required
 					/>
 				</div>

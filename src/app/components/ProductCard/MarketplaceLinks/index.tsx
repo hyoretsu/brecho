@@ -13,7 +13,7 @@ export function MarketplaceLinks({ product: { id, name, owner, price, urls } }: 
 				.filter(({ marketplace, url }) => url !== null || marketplace === "whatsapp")
 				.map(({ marketplace, url }) => {
 					if (url === null && marketplace === "whatsapp" && owner.phoneNumber) {
-						const whatsappMessage = `Olá! Tenho interesse no produto "${name}" por R$ ${price}. Ainda está disponível?`;
+						const whatsappMessage = `Olá, ${owner.name}! Tenho interesse no produto "${name}" por R$ ${price}. Ainda está disponível?`;
 						url = createWhatsappUrl(owner.phoneNumber, whatsappMessage);
 					}
 

@@ -37,6 +37,7 @@ const phoneField = z.preprocess(
 );
 
 const PersonSchema = z.object({
+	lastName: z.string().trim().min(1, "Sobrenome é obrigatório"),
 	name: z.string().trim().min(1, "Nome é obrigatório"),
 	phoneNumber: phoneField,
 });
@@ -265,12 +266,14 @@ function revalidateAdmin() {
 
 export async function createPerson(formData: FormData): Promise<ActionResult> {
 	try {
-		const { name, phoneNumber } = PersonSchema.parse({
+		const { lastName, name, phoneNumber } = PersonSchema.parse({
+			lastName: formData.get("lastName"),
 			name: formData.get("name"),
 			phoneNumber: formData.get("phoneNumber"),
 		});
+		const fullName = `${name} ${lastName}`;
 
-		await prisma.person.create({ data: { name, phoneNumber } });
+		await prisma.person.create({ data: { fullName, name, phoneNumber } });
 		revalidateAdmin();
 		revalidatePath("/");
 	} catch (e) {
@@ -280,12 +283,14 @@ export async function createPerson(formData: FormData): Promise<ActionResult> {
 
 export async function updatePerson(id: string, formData: FormData): Promise<ActionResult> {
 	try {
-		const { name, phoneNumber } = PersonSchema.parse({
+		const { lastName, name, phoneNumber } = PersonSchema.parse({
+			lastName: formData.get("lastName"),
 			name: formData.get("name"),
 			phoneNumber: formData.get("phoneNumber"),
 		});
+		const fullName = `${name} ${lastName}`;
 
-		await prisma.person.update({ data: { name, phoneNumber }, where: { id } });
+		await prisma.person.update({ data: { fullName, name, phoneNumber }, where: { id } });
 		revalidateAdmin();
 	} catch (e) {
 		return actionError(e);

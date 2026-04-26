@@ -19,7 +19,7 @@ export function PersonRow({ isEditing, onCancelEdit, onEdit, person, productCoun
 	const [isPending, startTransition] = useTransition();
 
 	const handleDelete = () => {
-		if (!confirm(`Excluir "${person.name}"? Isso apagará todos os produtos relacionados.`)) return;
+		if (!confirm(`Excluir "${person.fullName}"? Isso apagará todos os produtos relacionados.`)) return;
 		startTransition(() => deletePerson(person.id));
 	};
 
