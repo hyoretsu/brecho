@@ -1,3 +1,5 @@
+import "server-only";
+
 const CLOUDFLARE_API_BASE_URL = "https://api.cloudflare.com/client/v4";
 
 export async function purgeProductCdnCache(productId: string) {
@@ -23,6 +25,7 @@ export async function purgeProductCdnCache(productId: string) {
 	});
 
 	if (!response.ok) {
-		throw new Error(`Cloudflare cache purge failed with status ${response.status}`);
+		const body = await response.text();
+		throw new Error(`Cloudflare cache purge failed with status ${response.status}: ${body}`);
 	}
 }
