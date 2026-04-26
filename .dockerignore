@@ -1,9 +1,1 @@
-.git
-.github
 node_modules
-.next
-bun.lockb
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.DS_Store

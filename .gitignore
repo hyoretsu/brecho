@@ -33,15 +33,16 @@ node_modules/
 !.vscode/tasks.json
 
 # Vendor
+.env.iranti
+.env.iranti.local
 .next
 .shopify
 .vercel
 .vinext
+next-env.d.ts
 
 # Test files
 coverage/
 
 # TypeScript
 *.tsbuildinfo
-.env.iranti
-.env.iranti.local

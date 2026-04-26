@@ -1,0 +1,34 @@
+{
+	"$schema": "https://turborepo.dev/schema.json",
+	"globalDependencies": ["**/.env", "**/.env.*"],
+	"tasks": {
+		"frontend#build": {
+			"dependsOn": ["sql#generate"],
+			"inputs": [
+				"src/**",
+				"!src/**/generated/**",
+				"public/**",
+				"next.config.ts",
+				"package.json",
+				"vite.config.ts"
+			],
+			"outputLogs": "new-only",
+			"outputs": ["dist/**", "out/**", ".next/**", "!.next/cache/**"]
+		},
+		"frontend#dev": {
+			"cache": false,
+			"dependsOn": ["sql#generate"],
+			"persistent": true
+		},
+		"frontend#start": {
+			"cache": false,
+			"dependsOn": ["frontend#build"],
+			"persistent": true
+		},
+		"sql#generate": {
+			"inputs": ["src/**", "!src/generated/**"],
+			"outputLogs": "new-only",
+			"outputs": ["src/generated/**"]
+		}
+	}
+}
