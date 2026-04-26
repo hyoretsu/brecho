@@ -1,7 +1,8 @@
 FROM oven/bun:1-alpine AS base
 WORKDIR /app
 RUN apk add --no-cache g++ libpq-dev make python3
-COPY package.json bun.lock ./
+COPY bun.lock package.json prisma.config.ts ./
+COPY prisma ./prisma/
 
 FROM base AS build
 WORKDIR /app
