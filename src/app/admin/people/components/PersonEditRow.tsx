@@ -1,3 +1,5 @@
+"use client";
+
 import { Check, X } from "lucide-react";
 import { useId, useState } from "react";
 import type { Person } from "~/lib/prisma";
