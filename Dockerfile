@@ -24,7 +24,7 @@ ENV PORT=3000
 # vinext start is required at runtime to serve the dist output
 COPY --from=prod-deps /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
-COPY --from=build /app/package.json ./package.json
+COPY --from=build /app/bunfig.toml /app/package.json ./
 
 EXPOSE 3000
 CMD ["bun", "start"]
