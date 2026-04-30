@@ -52,10 +52,17 @@ export function ProductCard({
 
 			<div className="min-w-0 flex-1">
 				<div className="flex items-center gap-2">
-					<span className="truncate font-medium text-sm text-stone-800">{product.name}</span>
+					<span
+						className={cn(
+							"truncate font-medium text-sm text-stone-800",
+							product.sold && "text-stone-500 line-through",
+						)}
+					>
+						{product.name}
+					</span>
 					<ProductBadges product={product} />
 				</div>
-				<ProductMeta product={product} />
+				<ProductMeta product={product} struckThrough={product.sold} />
 			</div>
 
 			<div className="flex gap-2">

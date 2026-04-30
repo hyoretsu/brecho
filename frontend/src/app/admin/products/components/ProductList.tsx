@@ -19,6 +19,7 @@ interface ProductListProps {
 	onUpdate: (id: string, formData: FormData) => void;
 	people: Person[];
 	products: Product[];
+	showOnlyAvailable: boolean;
 	updateError: string | null;
 }
 
@@ -37,19 +38,22 @@ export function ProductList({
 	onUpdate,
 	people,
 	products,
+	showOnlyAvailable,
 	updateError,
 }: ProductListProps) {
-	if (products.length === 0) {
+	const visibleProducts = showOnlyAvailable ? products.filter(product => !product.sold) : products;
+
+	if (visibleProducts.length === 0) {
 		return (
 			<div className="rounded-xl border border-stone-200 bg-white">
-				<AdminEmptyState>Nenhum produto cadastrado.</AdminEmptyState>
+				<AdminEmptyState>Nenhum produto para o filtro selecionado.</AdminEmptyState>
 			</div>
 		);
 	}
 
 	return (
 		<ul className="space-y-2">
-			{products.map(product =>
+			{visibleProducts.map(product =>
 				editingId === product.id ? (
 					<ProductEditPanel
 						error={updateError}
