@@ -24,6 +24,7 @@ model Product {
   order       Int                  @db.SmallInt
   description String?
   hidden      Boolean              @default(false)
+  sold        Boolean              @default(false)
   images      Int                  @db.SmallInt
   negotiable  Boolean              @default(false)
   price       Int                  @db.SmallInt

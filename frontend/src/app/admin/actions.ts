@@ -53,6 +53,7 @@ const ProductSchema = z.object({
 	negotiable: z.preprocess(v => v === "on", z.boolean()),
 	ownerId: z.string().min(1, "Dono é obrigatório"),
 	price: z.preprocess(Number, z.number().min(0, "Preço inválido")),
+	sold: z.preprocess(v => v === "on", z.boolean()),
 	warning: z
 		.string()
 		.trim()
@@ -214,6 +215,7 @@ async function parseProductForm(
 		negotiable: formData.get("negotiable"),
 		ownerId: formData.get("ownerId") ?? "",
 		price: formData.get("price"),
+		sold: formData.get("sold"),
 		warning: formData.get("warning") ?? "",
 	});
 	const imageFiles = parseProductImageFiles(formData);

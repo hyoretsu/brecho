@@ -22,6 +22,7 @@ export function ProductsSection({ people, products: initialProducts }: ProductsS
 	const [updateError, setUpdateError] = useState<string | null>(null);
 	const [dragId, setDragId] = useState<string | null>(null);
 	const [dragOverId, setDragOverId] = useState<string | null>(null);
+	const [showOnlyAvailable, setShowOnlyAvailable] = useState(true);
 	const [isPending, startTransition] = useTransition();
 
 	useEffect(() => {
@@ -103,6 +104,15 @@ export function ProductsSection({ people, products: initialProducts }: ProductsS
 				}}
 				title="Produtos"
 			/>
+			<label className="flex cursor-pointer items-center gap-2 text-sm text-stone-600">
+				<input
+					checked={showOnlyAvailable}
+					className="size-4 rounded border-stone-300"
+					onChange={event => setShowOnlyAvailable(event.target.checked)}
+					type="checkbox"
+				/>
+				Mostrar apenas não vendidos
+			</label>
 
 			{showForm && (
 				<ProductCreatePanel
@@ -135,6 +145,7 @@ export function ProductsSection({ people, products: initialProducts }: ProductsS
 				onUpdate={handleUpdate}
 				people={people}
 				products={products}
+				showOnlyAvailable={showOnlyAvailable}
 				updateError={updateError}
 			/>
 		</div>

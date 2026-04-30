@@ -13,6 +13,10 @@ export default async function Page() {
 		orderBy: {
 			order: "asc",
 		},
+		where: {
+			hidden: false,
+			sold: false,
+		},
 	});
 
 	return (
