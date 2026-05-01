@@ -6,15 +6,13 @@ type AdminTab = "people" | "products";
 interface AdminShellProps {
 	activeTab: AdminTab;
 	children: ReactNode;
-	peopleCount: number;
-	productsCount: number;
 	secretKey: string;
 }
 
-export function AdminShell({ activeTab, children, peopleCount, productsCount, secretKey }: AdminShellProps) {
+export function AdminShell({ activeTab, children, secretKey }: AdminShellProps) {
 	const tabs = [
-		{ href: "/admin/products", key: "products", label: `Produtos (${productsCount})` },
-		{ href: "/admin/people", key: "people", label: `Pessoas (${peopleCount})` },
+		{ href: "/admin/products", key: "products", label: "Produtos" },
+		{ href: "/admin/people", key: "people", label: "Pessoas" },
 	] satisfies Array<{ href: string; key: AdminTab; label: string }>;
 
 	return (

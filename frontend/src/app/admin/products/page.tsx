@@ -28,8 +28,6 @@ export default async function AdminProductsPage({ searchParams }: AdminPageProps
 	return (
 		<AdminShell
 			activeTab="products"
-			peopleCount={people.length}
-			productsCount={products.length}
 			secretKey={secretKey}
 		>
 			<ProductsSection people={people} products={products} />

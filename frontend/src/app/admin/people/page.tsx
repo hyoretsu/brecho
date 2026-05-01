@@ -29,8 +29,6 @@ export default async function AdminPeoplePage({ searchParams }: AdminPageProps) 
 	return (
 		<AdminShell
 			activeTab="people"
-			peopleCount={people.length}
-			productsCount={products.length}
 			secretKey={secretKey}
 		>
 			<PeopleSection people={people} productCountsByOwnerId={productCountsByOwnerId} />

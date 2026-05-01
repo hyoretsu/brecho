@@ -20,7 +20,7 @@ export function PeopleSection({ people, productCountsByOwnerId }: PeopleSectionP
 			<SectionHeader
 				actionLabel={showForm ? "Cancelar" : "+ Adicionar"}
 				onAction={() => setShowForm(v => !v)}
-				title="Pessoas"
+				title={`Pessoas (${people.length})`}
 			/>
 
 			{showForm && <PersonCreateForm onCreated={() => setShowForm(false)} />}

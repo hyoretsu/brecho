@@ -25,6 +25,7 @@ export function ProductsSection({ people, products: initialProducts }: ProductsS
 	const [showOnlyAvailable, setShowOnlyAvailable] = useState(true);
 	const [isPending, startTransition] = useTransition();
 
+
 	useEffect(() => {
 		setProducts(initialProducts);
 	}, [initialProducts]);
