@@ -1,7 +1,7 @@
 "use client";
 
 import type { DragEvent } from "react";
-import { useEffect, useMemo, useState, useTransition } from "react";
+import { useEffect, useState, useTransition } from "react";
 import type { Person, Product } from "sql/types";
 import { createProduct, deleteProduct, reorderProducts, updateProduct } from "../../actions";
 import { SectionHeader } from "../../components/SectionHeader";
@@ -25,10 +25,6 @@ export function ProductsSection({ people, products: initialProducts }: ProductsS
 	const [showOnlyAvailable, setShowOnlyAvailable] = useState(true);
 	const [isPending, startTransition] = useTransition();
 
-	const filteredProductsCount = useMemo(
-		() => (showOnlyAvailable ? products.filter(product => !product.sold).length : products.length),
-		[products, showOnlyAvailable],
-	);
 
 	useEffect(() => {
 		setProducts(initialProducts);
@@ -107,7 +103,7 @@ export function ProductsSection({ people, products: initialProducts }: ProductsS
 					setShowForm(v => !v);
 					setCreateError(null);
 				}}
-				title={`Produtos (${filteredProductsCount})`}
+				title="Produtos"
 			/>
 			<label className="flex cursor-pointer items-center gap-2 text-sm text-stone-600">
 				<input
